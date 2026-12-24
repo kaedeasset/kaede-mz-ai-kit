@@ -1,0 +1,19 @@
+{
+  "skills": [
+    { "id": 236, "name": "月光斬", "icon": 76, "mp": 6, "scope": "enemy", "damage": "hp-damage", "formula": "a.atk * 4 + a.mat * 2 - b.def * 2", "element": 1, "hit": "physical", "occasion": "battle", "animation": 6, "stype": 1, "message": "%1の月光斬！", "description": "月の光をまとった斬撃。" },
+    { "id": 237, "name": "月のしずく", "icon": 72, "mp": 8, "scope": "ally", "damage": "hp-recover", "formula": "a.mat * 3 + 60", "hit": "certain", "occasion": "always", "animation": 41, "stype": 1, "message": "%1は月のしずくを唱えた！", "description": "仲間 1 人の HP を回復する。" }
+  ],
+  "items": [
+    { "id": 31, "name": "月見草の実", "icon": 176, "price": 40, "consumable": true, "scope": "ally", "occasion": "always", "recoverHp": { "rate": 0, "flat": 300 }, "animation": 41, "description": "HP を 300 回復する。" }
+  ],
+  "weapons": [
+    { "id": 51, "name": "月の短剣", "icon": 96, "price": 900, "wtype": 1, "etype": 1, "animation": 6, "params": { "atk": 18, "agi": 4 }, "description": "【短剣】月明かりで鍛えた軽い刃。" }
+  ],
+  "enemies": [
+    { "id": 6, "name": "洞窟コウモリ", "battler": "Crow", "params": { "mhp": 160, "mmp": 0, "atk": 22, "def": 10, "mat": 10, "mdf": 10, "agi": 30, "luk": 10 }, "exp": 12, "gold": 8,
+      "actions": [{ "skill": 1, "rating": 5 }], "drops": [{ "kind": "item", "id": 31, "denominator": 4 }] }
+  ],
+  "troops": [
+    { "id": 6, "name": "洞窟コウモリ*3", "members": [6, 6, 6] }
+  ]
+}

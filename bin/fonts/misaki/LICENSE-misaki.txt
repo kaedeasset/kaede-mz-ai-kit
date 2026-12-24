@@ -1,0 +1,14 @@
+美咲フォント（美咲ゴシック 8×8・4×8）2021-05-05a 版
+Copyright(C) 2002-2021 Num Kadoma
+出どころ: https://littlelimit.net/misaki.htm （ライセンスは https://littlelimit.net/font.htm のライセンスの項）
+
+このフォルダの 2 枚は、作者が配る PNG 版（1 ビット）の同じ名前の絵を、
+src/png.ts で読めるよう 8 ビットの灰色に直しただけの物（字の形は変えていない）。
+見比べの絵の字に使う（src/imago.ts）。元の書体のライセンスの文:
+
+These fonts are free software.
+Unlimited permission is granted to use, copy, and distribute them, with or without modification, either commercially or noncommercially.
+THESE FONTS ARE PROVIDED "AS IS" WITHOUT WARRANTY.
+
+これらのフォントはフリー（自由な）ソフトウエアです。
+あらゆる改変の有無に関わらず、また商業的な利用であっても、自由にご利用、複製、再配布することができますが、全て無保証とさせていただきます。

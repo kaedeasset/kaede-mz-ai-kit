@@ -1,0 +1,33 @@
+{
+  "title": "森の灯り",
+  "start": { "map": "はじまりの村", "x": 12, "y": 25, "dir": "up" },
+  "party": [1, 4, 6, 7],
+  "actors": { "1": { "level": 3 }, "4": { "level": 3 }, "6": { "level": 3 }, "7": { "level": 3 } },
+  "maps": {
+    "はじまりの村": { "bgm": "Town1", "displayName": "はじまりの村" },
+    "迷いの森": { "bgm": "Dungeon1", "displayName": "迷いの森", "battleback": ["GrassMaze", "Forest"] }
+  },
+  "events": [
+    {
+      "map": "はじまりの村", "x": 8, "y": 17, "name": "村長",
+      "pages": [
+        { "image": { "sheet": "People1", "index": 2 }, "do": [{ "say": "森の木の魔物が、灯りをうばった。\nしずめてきてくれないか。", "name": "村長" }, { "switch": "asked" }, { "gain": { "item": 7, "count": 3 } }, { "say": "村を東に出れば、森じゃ。", "name": "村長" }] },
+        { "when": { "switch": "asked" }, "image": { "sheet": "People1", "index": 2 }, "do": [{ "say": "村を東に出れば、森じゃ。", "name": "村長" }] },
+        { "when": { "switch": "boss" }, "image": { "sheet": "People1", "index": 2 }, "do": [{ "say": "おお、灯りがもどった。\nありがとう。", "name": "村長" }, { "fadeout": true }, { "title": true }] }
+      ]
+    },
+    { "map": "はじまりの村", "x": 14, "y": 25, "name": "村の子", "kind": "npc", "image": { "sheet": "People2", "index": 0 }, "say": "村長さんは、北の広場だよ。", "speaker": "村の子" },
+    { "map": "はじまりの村", "x": 24, "y": 24, "name": "村の出口", "kind": "door", "to": { "map": "迷いの森", "x": 7, "y": 37, "dir": "up" } },
+    { "map": "はじまりの村", "x": 24, "y": 25, "name": "村の出口（下）", "kind": "door", "to": { "map": "迷いの森", "x": 7, "y": 37, "dir": "up" } },
+    { "map": "迷いの森", "x": 7, "y": 39, "name": "村へ", "kind": "door", "to": { "map": "はじまりの村", "x": 22, "y": 24, "dir": "left" } },
+    { "map": "迷いの森", "x": 3, "y": 25, "name": "宝箱", "kind": "chest", "gain": { "item": 7, "count": 2 } },
+    {
+      "map": "迷いの森", "x": 15, "y": 17, "name": "木の魔物",
+      "pages": [
+        { "image": { "sheet": "Monster", "index": 3 }, "do": [{ "say": "木の魔物が、灯りをかかえている。" }, { "battle": { "troop": 4, "escape": false }, "win": [{ "switch": "boss" }, { "say": "灯りを取りもどした。\n村長に知らせよう。" }] }] },
+        { "when": { "switch": "boss" }, "image": null, "do": [] }
+      ]
+    }
+  ],
+  "playtest": [{ "talk": "村長" }, { "touch": "村の出口" }, { "talk": "宝箱" }, { "talk": "木の魔物" }, { "touch": "村へ" }, { "talk": "村長" }, { "expect": "title" }]
+}

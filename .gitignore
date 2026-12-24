@@ -1,0 +1,16 @@
+# 作者の作品と、MZ のデータの控え・確かめの結果。公開しない（MZ の素材やデータが入ることがある）
+projects/
+backup/
+out/
+shelf/
+studio/
+# このフォルダで mz-init を回したとき
+/docs/
+/images/
+/design/
+# npm install で入る物・鍵
+node_modules/
+.env
+.env.*
+# 自分だけの設定
+.claude/settings.local.json

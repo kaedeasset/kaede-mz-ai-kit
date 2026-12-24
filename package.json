@@ -1,0 +1,12 @@
+{
+  "name": "kaede-mz-ai-kit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Claude Code などの AI と一緒に RPG ツクール MZ のゲームを作る道具。設計図からイベントを書き込み、最後まで遊べるかを確かめる",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

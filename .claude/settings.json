@@ -1,0 +1,93 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(node bin/mz-init.mjs:*)",
+      "Bash(node bin/mz-docs.mjs:*)",
+      "Bash(node bin/mz-view.mjs:*)",
+      "Bash(node bin/mz-story.mjs:*)",
+      "Bash(node bin/mz-lint.mjs:*)",
+      "Bash(node bin/mz-flags.mjs:*)",
+      "Bash(node bin/mz-diagram.mjs:*)",
+      "Bash(node bin/mz-playtest.mjs:*)",
+      "Bash(node bin/mz-db.mjs:*)",
+      "Bash(node bin/mz-battle-sim.mjs:*)",
+      "Bash(node bin/mz-economy.mjs:*)",
+      "Bash(node bin/mz-text.mjs:*)",
+      "Bash(node bin/mz-assets.mjs:*)",
+      "Bash(node bin/mz-plugins.mjs:*)",
+      "Bash(node bin/mz-plugin.mjs:*)",
+      "Bash(node bin/mz-shelf.mjs:*)",
+      "Bash(node bin/mz-boot.mjs:*)",
+      "Bash(node bin/mz-playkit.mjs:*)",
+      "Bash(node bin/mz-release.mjs:*)",
+      "Bash(node bin/mz-store.mjs:*)",
+      "Bash(node bin/mz-progress.mjs:*)",
+      "Bash(node bin/mz-samplemap.mjs:*)",
+      "Bash(node bin/mz-preflight.mjs:*)",
+      "Bash(node bin/mz-find.mjs:*)",
+      "PowerShell(node bin/mz-init.mjs:*)",
+      "PowerShell(node bin/mz-docs.mjs:*)",
+      "PowerShell(node bin/mz-view.mjs:*)",
+      "PowerShell(node bin/mz-story.mjs:*)",
+      "PowerShell(node bin/mz-lint.mjs:*)",
+      "PowerShell(node bin/mz-flags.mjs:*)",
+      "PowerShell(node bin/mz-diagram.mjs:*)",
+      "PowerShell(node bin/mz-playtest.mjs:*)",
+      "PowerShell(node bin/mz-db.mjs:*)",
+      "PowerShell(node bin/mz-battle-sim.mjs:*)",
+      "PowerShell(node bin/mz-economy.mjs:*)",
+      "PowerShell(node bin/mz-text.mjs:*)",
+      "PowerShell(node bin/mz-assets.mjs:*)",
+      "PowerShell(node bin/mz-plugins.mjs:*)",
+      "PowerShell(node bin/mz-plugin.mjs:*)",
+      "PowerShell(node bin/mz-shelf.mjs:*)",
+      "PowerShell(node bin/mz-boot.mjs:*)",
+      "PowerShell(node bin/mz-playkit.mjs:*)",
+      "PowerShell(node bin/mz-release.mjs:*)",
+      "PowerShell(node bin/mz-store.mjs:*)",
+      "PowerShell(node bin/mz-progress.mjs:*)",
+      "PowerShell(node bin/mz-samplemap.mjs:*)",
+      "PowerShell(node bin/mz-preflight.mjs:*)",
+      "PowerShell(node bin/mz-find.mjs:*)"
+    ],
+    "deny": [
+      "Edit(**/package-lock.json)",
+      "Edit(**/node_modules/**)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/data/*.json)",
+      "Edit(**/js/**)",
+      "Bash(node bin/mz-guard.mjs:*)",
+      "PowerShell(node bin/mz-guard.mjs:*)"
+    ],
+    "defaultMode": "acceptEdits",
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(git push:*)",
+      "Bash(npm publish:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(rm:*)",
+      "PowerShell(del:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(npm publish:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/bin/mz-guard.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "autoMemoryEnabled": false
+}

@@ -1,0 +1,144 @@
+{
+  "title": "月あかりの薬草",
+  "start": { "map": "kaede:inside_house", "x": 4, "y": 6, "dir": "up" },
+  "party": [1, 2],
+  "actors": { "1": { "level": 3 }, "2": { "level": 3 } },
+  "maps": {
+    "kaede:town_village": { "bgm": "Town1", "displayName": "ミモザの村" },
+    "kaede:inside_house": { "bgm": "Town1", "displayName": "リードの家" },
+    "kaede:inside_inn": { "bgm": "Town1", "displayName": "宿屋" },
+    "kaede:inside_shop": { "bgm": "Town1", "displayName": "道具屋" },
+    "kaede:world": { "bgm": "Field1", "displayName": "", "encounters": [{ "troop": 1, "weight": 6 }, { "troop": 3, "weight": 4 }], "encounterStep": 40, "battleback": ["Grassland", "Grassland"] },
+    "kaede:dungeon_cave": { "bgm": "Dungeon1", "displayName": "月影の洞窟", "encounters": [{ "troop": 2, "weight": 6 }, { "troop": 4, "weight": 2 }], "encounterStep": 35, "battleback": ["RockCave", "RockCave"] }
+  },
+  "events": [
+    {
+      "map": "kaede:inside_house", "x": 12, "y": 0, "name": "はじまり", "kind": "once",
+      "do": [
+        { "fadein": true },
+        { "say": "ゴホッ……ゴホッ……", "name": "母" },
+        { "say": "母さん、また熱が上がってる……。", "name": "プリシア" },
+        { "say": "村の長老なら、効く薬を知っているかも。\n兄さん、聞きに行こう！", "name": "プリシア" }
+      ]
+    },
+    {
+      "map": "kaede:inside_house", "x": 2, "y": 4, "name": "母", "kind": "npc",
+      "image": { "sheet": "People1", "index": 5 },
+      "say": "ゴホッ……心配かけてごめんね……。", "speaker": "母",
+      "pages": [
+        {
+          "when": { "switch": "herb" }, "image": { "sheet": "People1", "index": 5 },
+          "do": [
+            { "say": "母さん、月光草を取ってきたよ！", "name": "リード" },
+            { "se": "Heal3" },
+            { "flash": [255, 255, 200, 160], "frames": 40 },
+            { "say": "……あら、胸が軽くなってきた。\nありがとう、二人とも。", "name": "母" },
+            { "say": "よかった……本当によかった！", "name": "プリシア" },
+            { "fadeout": true },
+            { "bgm": null },
+            { "say": "こうして村に、いつもの朝が戻ってきた。" },
+            { "say": "月あかりの薬草\n\n―― おしまい ――" },
+            { "title": true }
+          ]
+        }
+      ]
+    },
+    { "map": "kaede:inside_house", "x": 11, "y": 6, "name": "家の宝箱", "kind": "chest", "gain": { "item": 8 } },
+    { "map": "kaede:inside_house", "x": 8, "y": 8, "name": "家の出口", "kind": "door", "to": { "map": "kaede:town_village", "x": 5, "y": 12, "dir": "down" } },
+
+    { "map": "kaede:town_village", "x": 5, "y": 11, "name": "家の入口", "kind": "door", "to": { "map": "kaede:inside_house", "x": 8, "y": 7, "dir": "up" } },
+    { "map": "kaede:town_village", "x": 25, "y": 11, "name": "宿の入口", "kind": "door", "to": { "map": "kaede:inside_inn", "x": 6, "y": 7, "dir": "up" } },
+    { "map": "kaede:town_village", "x": 36, "y": 10, "name": "店の入口", "kind": "door", "to": { "map": "kaede:inside_shop", "x": 4, "y": 8, "dir": "up" } },
+    { "map": "kaede:town_village", "x": 20, "y": 55, "name": "村の出口", "kind": "door", "to": { "map": "kaede:world", "x": 17, "y": 34, "dir": "down" } },
+    {
+      "map": "kaede:town_village", "x": 38, "y": 12, "name": "長老", "kind": "npc",
+      "image": { "sheet": "People2", "index": 0 },
+      "say": "どうしたね、リード。", "speaker": "長老",
+      "pages": [
+        {
+          "image": { "sheet": "People2", "index": 0 },
+          "do": [
+            { "say": "母さんの熱が下がらない？\nそれなら月光草じゃな。", "name": "長老" },
+            { "say": "村を南に出て、北の山のふもとにある\n月影の洞窟の奥に生えておる。", "name": "長老" },
+            { "say": "だが奥には魔獣がすみついておる。\nこれを持っていきなさい。", "name": "長老" },
+            { "gain": { "item": 7, "count": 3 } },
+            { "say": "ポーションを 3 つもらった！" },
+            { "switch": "elder" }
+          ]
+        },
+        {
+          "when": { "switch": "elder" }, "image": { "sheet": "People2", "index": 0 },
+          "do": [{ "say": "月影の洞窟は、村を出て北の山のふもとじゃ。\n宿で休んでから行くとよい。", "name": "長老" }]
+        },
+        {
+          "when": { "switch": "herb" }, "image": { "sheet": "People2", "index": 0 },
+          "do": [{ "say": "おお、月光草を取ってきたか！\n早く母さんに飲ませておやり。", "name": "長老" }]
+        }
+      ]
+    },
+    {
+      "map": "kaede:town_village", "x": 21, "y": 30, "name": "村の娘", "kind": "npc", "walk": "random",
+      "image": { "sheet": "People2", "index": 3 },
+      "say": "村の出口は、この道をまっすぐ南よ。\n外には魔物が出るから気をつけてね。", "speaker": "村の娘"
+    },
+    {
+      "map": "kaede:town_village", "x": 22, "y": 14, "name": "見張り", "kind": "npc",
+      "image": { "sheet": "People3", "index": 5 },
+      "say": "宿は道の東、店は川を渡った先だ。", "speaker": "見張り"
+    },
+
+    { "map": "kaede:inside_inn", "x": 4, "y": 4, "name": "宿の主人", "kind": "inn", "image": { "sheet": "People2", "index": 4 }, "price": 10, "speaker": "宿の主人" },
+    { "map": "kaede:inside_inn", "x": 6, "y": 8, "name": "宿の出口", "kind": "door", "to": { "map": "kaede:town_village", "x": 25, "y": 12, "dir": "down" } },
+
+    {
+      "map": "kaede:inside_shop", "x": 5, "y": 4, "name": "店の主人", "kind": "shop", "image": { "sheet": "People1", "index": 4 }, "speaker": "店の主人",
+      "goods": [{ "item": 7 }, { "item": 8 }, { "item": 13 }, { "weapon": 2 }, { "armor": 3 }]
+    },
+    { "map": "kaede:inside_shop", "x": 4, "y": 9, "name": "店の出口", "kind": "door", "to": { "map": "kaede:town_village", "x": 36, "y": 11, "dir": "down" } },
+
+    { "map": "kaede:world", "x": 16, "y": 33, "name": "ミモザの村", "kind": "door", "to": { "map": "kaede:town_village", "x": 20, "y": 54, "dir": "up" } },
+    { "map": "kaede:world", "x": 30, "y": 13, "name": "月影の洞窟", "kind": "door", "to": { "map": "kaede:dungeon_cave", "x": 19, "y": 28, "dir": "up" } },
+
+    { "map": "kaede:dungeon_cave", "x": 19, "y": 29, "name": "洞窟の出口", "kind": "door", "to": { "map": "kaede:world", "x": 30, "y": 14, "dir": "down" } },
+    { "map": "kaede:dungeon_cave", "x": 2, "y": 10, "name": "洞窟の宝箱 1", "kind": "chest", "gain": { "item": 7, "count": 2 } },
+    { "map": "kaede:dungeon_cave", "x": 34, "y": 8, "name": "洞窟の宝箱 2", "kind": "chest", "gain": { "gold": 200 } },
+    {
+      "map": "kaede:dungeon_cave", "x": 34, "y": 22, "name": "魔獣",
+      "pages": [
+        {
+          "image": { "sheet": "Monster", "index": 1 }, "priority": "same",
+          "do": [
+            { "say": "グルルル……！" },
+            { "say": "この奥に月光草があるはず。\n兄さん、やるしかないよ！", "name": "プリシア" },
+            { "battle": { "troop": 5 }, "win": [{ "switch": "boss" }, { "selfSwitch": "A" }, { "say": "魔獣は洞窟の暗がりへ逃げていった。" }] }
+          ]
+        },
+        { "when": { "selfSwitch": "A" }, "image": null, "do": [] }
+      ]
+    },
+    {
+      "map": "kaede:dungeon_cave", "x": 35, "y": 24, "name": "月光草",
+      "pages": [
+        { "image": null, "do": [] },
+        {
+          "when": { "switch": "boss" }, "image": { "sheet": "!Crystal", "index": 0 }, "priority": "same",
+          "do": [{ "se": "Item3" }, { "switch": "herb" }, { "selfSwitch": "A" }, { "say": "月光草を手に入れた！\n急いで母さんのところへ戻ろう。" }]
+        },
+        { "when": { "switch": "boss", "selfSwitch": "A" }, "image": null, "do": [] }
+      ]
+    }
+  ],
+  "playtest": [
+    { "touch": "家の出口" },
+    { "talk": "長老" },
+    { "touch": "村の出口" },
+    { "touch": "月影の洞窟" },
+    { "talk": "魔獣" },
+    { "talk": "月光草" },
+    { "touch": "洞窟の出口" },
+    { "touch": "ミモザの村" },
+    { "touch": "家の入口" },
+    { "talk": "母" },
+    { "expect": "title" }
+  ]
+}

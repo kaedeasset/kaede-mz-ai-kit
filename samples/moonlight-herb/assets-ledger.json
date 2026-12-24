@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "match": "img/tilesets/Kaede_*", "source": "KaedeRPG のエディタから書き出し（作者のマップ）", "license": "作者の物", "credit": "" },
+    { "match": "img/system/*", "source": "RPGツクールMZ の素材（人が確かめる）", "license": "RPGツクールMZ の利用規約", "credit": "" },
+    { "match": "img/*/*", "source": "RPGツクールMZ の素材（人が確かめる）", "license": "RPGツクールMZ の利用規約", "credit": "" },
+    { "match": "audio/*/*", "source": "RPGツクールMZ の素材（人が確かめる）", "license": "RPGツクールMZ の利用規約", "credit": "" },
+    { "match": "effects/*", "source": "RPGツクールMZ の素材（人が確かめる）", "license": "RPGツクールMZ の利用規約", "credit": "" }
+  ],
+  "files": {}
+}

@@ -1,0 +1,1 @@
+{ "runs": 200, "party": [1, 4, 6, 7], "cases": [{ "name": "木の魔物", "troops": [4], "levels": [1, 3], "strategies": ["auto", "attack"] }] }

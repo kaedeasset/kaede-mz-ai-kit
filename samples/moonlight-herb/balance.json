@@ -1,0 +1,14 @@
+{
+  "party": [1, 2],
+  "runs": 200,
+  "cases": [
+    { "name": "世界地図の雑魚", "troops": [1, 2, 3], "levels": [3, 4], "min": 0.95, "maxTurns": 6 },
+    { "name": "洞窟のトレント", "troops": [4], "levels": [3, 4], "min": 0.8 },
+    { "name": "ボス 魔獣", "troops": [5], "levels": [3, 4, 5], "min": 0.6, "items": [{ "id": 7, "count": 3 }] }
+  ],
+  "route": [
+    { "map": "kaede:town_village", "battles": 0, "note": "長老から話を聞く" },
+    { "map": "kaede:world", "battles": 4 },
+    { "map": "kaede:dungeon_cave", "battles": 6, "minLevel": 3, "note": "ボスまで" }
+  ]
+}
